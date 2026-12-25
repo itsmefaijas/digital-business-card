@@ -1,0 +1,1 @@
+{ "name": "digital-business-card", "version": "1.0.0", "description": "vCard, QR and shareable digital business card", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "vcard.js", "scripts": { "test": "node --test" } }
