@@ -21,24 +21,28 @@
   <main class="layout" id="app">
     <section class="card" id="editor">
       <div class="row"><label class="field"><span>First name</span><input id="first"></label><label class="field"><span>Last name</span><input id="last"></label></div>
+      <label class="field"><span>Name in Arabic (optional)</span><input id="nameAr" dir="rtl"></label>
       <div class="row"><label class="field"><span>Company</span><input id="org"></label><label class="field"><span>Job title</span><input id="title"></label></div>
       <div class="row"><label class="field"><span>Mobile</span><input id="mobile" placeholder="+968 …"></label><label class="field"><span>Work phone</span><input id="work"></label></div>
       <div class="row"><label class="field"><span>WhatsApp</span><input id="whatsapp" placeholder="+968 …"></label><label class="field"><span>Email</span><input id="email" type="email"></label></div>
       <label class="field"><span>Website</span><input id="website" placeholder="example.com"></label>
+      <div class="row"><label class="field"><span>LinkedIn</span><input id="linkedin" placeholder="your-handle or full link"></label><label class="field"><span>Instagram</span><input id="instagram" placeholder="@yourshop"></label></div>
       <label class="field"><span>Address</span><input id="address"></label>
       <label class="field"><span>Note</span><textarea id="note"></textarea></label>
+      <label class="field"><span>Card colour</span><input id="color" type="color" value="#2563EB"></label>
     </section>
     <section>
       <div class="bcard" id="bcard"></div>
       <div class="card" id="share">
         <div class="qr" id="qr" aria-label="QR code with your contact"></div>
         <p class="muted" style="text-align:center">Scan to save the contact</p>
-        <div class="actions"><button type="button" id="vcf">Download .vcf</button><button type="button" id="png">Download QR (PNG)</button><button type="button" id="link">Copy card link</button></div>
+        <div class="actions"><button type="button" id="vcf">Download .vcf</button><button type="button" id="png">Download QR (PNG)</button><button type="button" id="link">Copy card link</button><button type="button" id="shareBtn" hidden>Share</button><button type="button" id="stand">Print QR stand</button></div>
         <p class="muted" id="msg" role="status"></p>
         <p class="muted">The card link carries your details inside the link itself, so anyone with the link can read them. Nothing is stored on a server.</p>
       </div>
     </section>
   </main>
+  <section id="standSheet" class="stand" aria-hidden="true"></section>
   <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/digital-business-card">Source on GitHub</a> · MIT · QR by qrcode-generator (MIT) · <a href="https://github.com/itsmefaijas">More projects</a></footer>
   <script src="vendor/qrcode.js"></script>
   <script src="qr.js"></script>

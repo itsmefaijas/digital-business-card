@@ -32,3 +32,18 @@ test('qr svg is produced', () => {
   const svg = QR.svg(V.build({ first: 'A' }));
   assert.ok(svg.startsWith('<svg') && svg.includes('<path d="M'));
 });
+
+test('social profiles and Arabic name go into the vCard', () => {
+  const v = V.build({ first: 'Sara', nameAr: 'سارة', linkedin: '@sara-b', instagram: 'instagram.com/sara.shop' });
+  assert.ok(v.includes('X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/sara-b'));
+  assert.ok(v.includes('X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/sara.shop'));
+  assert.ok(v.includes('NICKNAME:سارة'));
+  assert.equal(V.profileUrl('javascript:alert(1)', 'x.com/'), '');
+  assert.equal(V.profileUrl('http://evil.com/a', 'x.com/'), '');
+});
+
+test('card colour is checked', () => {
+  assert.equal(V.safeColor('#ff0000'), '#ff0000');
+  assert.equal(V.safeColor('red;background:url(x)'), '#2563EB');
+  assert.deepEqual(V.decode(V.encode({ first: 'A', color: '#00aa00' })), { first: 'A', color: '#00aa00' });
+});
